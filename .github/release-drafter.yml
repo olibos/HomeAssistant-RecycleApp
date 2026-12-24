@@ -17,58 +17,71 @@ autolabeler:
       - '/feature\/.+/'
 categories:
   - title: '💥 Breaking Changes'
-    labels:
-      - 'breaking'
+    when:
+      label: 'breaking'
   - title: '✨ New Features'
-    labels:
-      - 'new-feature'
+    when:
+      label: 'new-feature'
   - title: '👍 Improved Features'
-    labels:
-      - 'feature'
-      - 'enhancement'
+    when:
+      labels:
+        - 'feature'
+        - 'enhancement'
   - title: '🐛 Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bugfix'
-      - 'bug'
+    when:
+      labels:
+        - 'fix'
+        - 'bugfix'
+        - 'bug'
   - title: '🧪 Testing'
-    label: 'test'
+    when:
+      label: 'test'
   - title: '⚒️ Continous Integration'
-    label: 'ci'
+    when:
+      label: 'ci'
   - title: '🐧 Hosting and Docker'
-    label: 'hosting'
+    when:
+      label: 'hosting'
   - title: '🧰 Maintenance'
-    labels:
-      - 'chore'
-      - 'maintenance'
-      - 'documentation'
-      - 'dependencies'
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+    when:
+      labels:
+        - 'chore'
+        - 'maintenance'
+        - 'documentation'
+        - 'dependencies'
+  - type: 'version-resolver'
+    semver-increment: 'major'
+    when:
+      labels:
+        - 'major'
+        - 'breaking'
+  - type: 'version-resolver'
+    semver-increment: 'minor'
+    when:
+      labels:
+        - 'minor'
+        - 'new-feature'
+        - 'feature'
+        - 'enhancement'
+        - 'chore'
+        - 'documentation'
+        - 'dependencies'
+        - 'test'
+        - 'hosting'
+        - 'ci'
+  - type: 'version-resolver'
+    semver-increment: 'patch'
+    when:
+      labels:
+        - 'fix'
+        - 'bugfix'
+        - 'bug'
+        - 'patch'
+  # Fallback when nothing else matches
+  - type: 'version-resolver'
+    semver-increment: 'patch'
+change-template: '- $CHANGE_TITLE $CHANGE_AUTHORS ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
-version-resolver:
-  major:
-    labels:
-      - 'major'
-      - 'breaking'
-  minor:
-    labels:
-      - 'minor'
-      - 'new-feature'
-      - 'feature'
-      - 'enhancement'
-      - 'chore'
-      - 'documentation'
-      - 'dependencies'
-      - 'test'
-      - 'hosting'
-      - 'ci'
-  patch:
-    labels:
-      - 'fix'
-      - 'bugfix'
-      - 'bug'
-      - 'patch'
-  default: patch
 template: |
   ## What's Changed
 

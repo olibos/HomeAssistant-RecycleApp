@@ -1,10 +1,9 @@
 name: Auto Label
 
 on:
-  # pull_request_target so PRs from forks can be labelled.
-  # SECURITY: never check out or run PR code in this workflow
-  # (it runs with a write token in the base repo context).
-  pull_request_target:
+  # pull_request (not pull_request_target, which GitHub blocks by default on
+  # public repos). Fork PRs get a read-only token, so they won't be labelled.
+  pull_request:
     types: [opened, reopened, synchronize, edited]
 
 permissions:
