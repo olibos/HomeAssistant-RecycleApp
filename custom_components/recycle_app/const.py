@@ -53,7 +53,10 @@ COLLECTION_TYPES["5d610b86162c063cc0400126"] = COLLECTION_TYPES[
 ]
 
 DEFAULT_DATE_FORMAT: Final = "%Y-%m-%d"
-DEFAULT_COLLECTION_RANGE: Final = timedelta(weeks=8)
+CONF_COLLECTION_WEEKS: Final = "collection_weeks"
+DEFAULT_COLLECTION_WEEKS: Final = 8
+MAX_COLLECTION_WEEKS: Final = 52
+DEFAULT_COLLECTION_RANGE: Final = timedelta(weeks=DEFAULT_COLLECTION_WEEKS)
 
 
 def get_icon(collection_type_id: str, color: str):

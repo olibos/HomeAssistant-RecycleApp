@@ -21,13 +21,15 @@
           "format": "Date Format",
           "language": "Language",
           "recyclingParkZipCode": "Postal Code (Recycling Park)",
+          "collection_weeks": "Look-ahead (weeks)",
           "street": "Streetname",
           "streetNumber": "House number",
           "zipCode": "Postal Code"
         },
         "data_description": {
           "entity_id_prefix": "Set if you would like the entity names being prefixed. E.g. sensor.recycleapp_pmd instead of sensor.pmd",
-          "recyclingParkZipCode": "Set only if different from your address"
+          "recyclingParkZipCode": "Set only if different from your address",
+          "collection_weeks": "How far ahead collection dates are fetched (default 8). Raise it if a waste type is collected less often, so its sensor always has a date."
         },
         "description": "Enter your address"
       },
@@ -80,11 +82,13 @@
           "entity_id_prefix": "Entity ID prefix (e.g. recycle_app of recycle_app_home)",
           "format": "Date Format",
           "language": "Language",
-          "recyclingParkZipCode": "Postal Code (Recycling Park)"
+          "recyclingParkZipCode": "Postal Code (Recycling Park)",
+          "collection_weeks": "Look-ahead (weeks)"
         },
         "data_description": {
           "entity_id_prefix": "Set if you would like the entity names being prefixed. E.g. sensor.recycleapp_pmd instead of sensor.pmd",
-          "recyclingParkZipCode": "Only if different from your postcode"
+          "recyclingParkZipCode": "Only if different from your postcode",
+          "collection_weeks": "How far ahead collection dates are fetched (default 8). Raise it if a waste type is collected less often, so its sensor always has a date."
         },
         "description": "The integration will update all collection information upon submission."
       },

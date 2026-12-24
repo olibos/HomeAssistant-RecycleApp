@@ -9,10 +9,12 @@
           "streetNumber": "House number",
           "language": "Language",
           "format": "Date Format",
-          "recyclingParkZipCode": "Postal Code (Recycling Park)"
+          "recyclingParkZipCode": "Postal Code (Recycling Park)",
+          "collection_weeks": "Look-ahead (weeks)"
         },
         "data_description": {
-          "recyclingParkZipCode": "Set only if different from your address"
+          "recyclingParkZipCode": "Set only if different from your address",
+          "collection_weeks": "How far ahead collection dates are fetched (default 8). Raise it if a waste type is collected less often, so its sensor always has a date."
         }
       },
       "zip_codes": {
@@ -75,10 +77,12 @@
         "data": {
           "language": "Language",
           "format": "Date Format",
-          "recyclingParkZipCode": "Postal Code (Recycling Park)"
+          "recyclingParkZipCode": "Postal Code (Recycling Park)",
+          "collection_weeks": "Look-ahead (weeks)"
         },
         "data_description": {
-          "recyclingParkZipCode": "Only if different from your postcode"
+          "recyclingParkZipCode": "Only if different from your postcode",
+          "collection_weeks": "How far ahead collection dates are fetched (default 8). Raise it if a waste type is collected less often, so its sensor always has a date."
         }
       },
       "parks": {

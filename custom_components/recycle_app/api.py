@@ -301,7 +301,7 @@ class FostPlusApi:
             street_id: The id of the street (str).
             house_number: The house number (int) of the address.
             from_date: The start date of the period (date), default is the current date.
-            until_date: The end date of the period (date), default is 8 weeks from the current date.
+            until_date: The end date of the period (date), default is DEFAULT_COLLECTION_RANGE from the start date.
             size: The number of items per page (int), default is 100.
 
         Returns:
@@ -315,9 +315,13 @@ class FostPlusApi:
             until_date = from_date + DEFAULT_COLLECTION_RANGE
         result: dict[str, list[date]] = defaultdict(list)
         EMPTY_DICT = {}
-        collections: array[dict] = self.__get(
-            f'collections?zipcodeId={zip_code_id}&streetId={street_id}&houseNumber={house_number}&fromDate={from_date.strftime("%Y-%m-%d")}&untilDate={until_date.strftime("%Y-%m-%d")}&size={size}'
-        )["items"]
+        action = f'collections?zipcodeId={zip_code_id}&streetId={street_id}&houseNumber={house_number}&fromDate={from_date.strftime("%Y-%m-%d")}&untilDate={until_date.strftime("%Y-%m-%d")}&size={size}'
+        # Paged, as a longer range can hold more than one page of collections.
+        # A failed request still raises (no "items" in None), so the coordinator retries.
+        response = self.__get(f"{action}&page=1")
+        collections: array[dict] = response["items"]
+        for page in range(2, response.get("pages", 1) + 1):
+            collections += self.__get(f"{action}&page={page}")["items"]
         for item in collections:
             if item.get("exception", EMPTY_DICT).get("replacedBy", None):
                 continue

@@ -14,7 +14,14 @@ from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import client as api
-from .const import DEFAULT_DATE_FORMAT, DOMAIN, MANUFACTURER, WEBSITE
+from .const import (
+    CONF_COLLECTION_WEEKS,
+    DEFAULT_COLLECTION_WEEKS,
+    DEFAULT_DATE_FORMAT,
+    DOMAIN,
+    MANUFACTURER,
+    WEBSITE,
+)
 from .info import AppInfo
 
 PLATFORMS = [Platform.CALENDAR, Platform.SENSOR]
@@ -79,6 +86,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     recycling_park_zip_code: str = options.get("recyclingParkZipCode", zip_code_id)
     parks: list[str] = options.get("parks", [])
     entity_id_prefix: str = options.get("entity_id_prefix", "")
+    collection_range = timedelta(
+        weeks=options.get(CONF_COLLECTION_WEEKS, DEFAULT_COLLECTION_WEEKS)
+    )
     _LOGGER.debug("zip_code_id: %s", zip_code_id)
     _LOGGER.debug("street_id: %s", street_id)
     _LOGGER.debug("house_number: %d", house_number)
@@ -86,6 +96,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     _LOGGER.debug("language: %s", language)
     _LOGGER.debug("format: %s", date_format)
     _LOGGER.debug("entity_id_prefix: %s", entity_id_prefix)
+    _LOGGER.debug("collection_range: %s", collection_range)
     _LOGGER.debug("parks: %r [%s]", parks, recycling_park_zip_code)
 
     async def async_update_collections() -> dict[str, list[date]]:
@@ -94,8 +105,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         retry = _get_next_retry(coordinator.update_interval)
         try:
             coordinator.update_interval = None
+            now = datetime.now()
             return await hass.async_add_executor_job(
-                api.get_collections, zip_code_id, street_id, house_number
+                api.get_collections,
+                zip_code_id,
+                street_id,
+                house_number,
+                now,
+                now + collection_range,
             )
         except Exception as exception:
             coordinator.update_interval = retry
@@ -177,6 +194,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         collect_coordinator=coordinator,
         unique_id=unique_id,
         recycling_park_coordinator=parks_coordinator,
+        collection_range=collection_range,
     )
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

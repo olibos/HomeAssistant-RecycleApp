@@ -80,6 +80,7 @@ async def async_setup_entry(
             device_info=app_info["collect_device"],
             fractions=fractions,
             entity_id_prefix=entity_id_prefix,
+            collection_range=app_info["collection_range"],
         )
     ]
 
@@ -130,6 +131,7 @@ class RecycleAppCalendarEntity(
         fractions: dict[str, tuple[str, str]],
         device_info: DeviceInfo,
         entity_id_prefix: str = "",
+        collection_range: timedelta = DEFAULT_COLLECTION_RANGE,
     ) -> None:
         """Initialize a Calendar entity.
 
@@ -141,9 +143,11 @@ class RecycleAppCalendarEntity(
             unique_id: A unique id for this entity
             fractions: A dictionary mapping fraction keys to tuples of (fraction name, fraction id)
             device_info: The device info for this entity
+            collection_range: How far ahead the coordinator fetches, i.e. what its cache covers
 
         """
         super().__init__(coordinator)
+        self._collection_range = collection_range
         self._zip_code_id = zip_code_id
         self._street_id = street_id
         self._house_number = house_number
@@ -237,7 +241,7 @@ class RecycleAppCalendarEntity(
         if (
             self.coordinator.data is not None
             and requested_start >= today
-            and requested_end <= today + DEFAULT_COLLECTION_RANGE
+            and requested_end <= today + self._collection_range
         ):
             return self.coordinator.data
 

@@ -21,13 +21,15 @@
           "format": "Datumformaat",
           "language": "Taal",
           "recyclingParkZipCode": "Postcode (Recycling park)",
+          "collection_weeks": "Vooruitblik (weken)",
           "street": "Straatnaam",
           "streetNumber": "Huisnummer",
           "zipCode": "Postcode"
         },
         "data_description": {
           "entity_id_prefix": "Stel in wanneer u wenst dat de entiteitsnamen een prefix hebben. Bijvoorbeeld sensor.recycle_app_pmd in plaats van sensor.pmd",
-          "recyclingParkZipCode": "Alleen als deze afwijkt van je postcode"
+          "recyclingParkZipCode": "Alleen als deze afwijkt van je postcode",
+          "collection_weeks": "Hoe ver vooruit de ophaaldata worden opgehaald (standaard 8). Verhoog dit als een fractie minder vaak wordt opgehaald, zodat de sensor altijd een datum heeft."
         },
         "description": "Vul je adres in"
       },
@@ -80,11 +82,13 @@
           "entity_id_prefix": "Entity ID prefix (bv recycle_app of recycle_app_thuis)",
           "format": "Datumformaat",
           "language": "Taal",
-          "recyclingParkZipCode": "Postcode (Recycling park)"
+          "recyclingParkZipCode": "Postcode (Recycling park)",
+          "collection_weeks": "Vooruitblik (weken)"
         },
         "data_description": {
           "entity_id_prefix": "Stel in wanneer u wenst dat de entiteitsnamen een prefix hebben. Bijvoorbeeld sensor.recycle_app_pmd in plaats van sensor.pmd",
-          "recyclingParkZipCode": "Alleen als deze afwijkt van je postcode"
+          "recyclingParkZipCode": "Alleen als deze afwijkt van je postcode",
+          "collection_weeks": "Hoe ver vooruit de ophaaldata worden opgehaald (standaard 8). Verhoog dit als een fractie minder vaak wordt opgehaald, zodat de sensor altijd een datum heeft."
         },
         "description": "De integratie zal alle informatie over afvalinzameling bijwerken op het moment van indiening."
       },

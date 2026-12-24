@@ -21,13 +21,15 @@
           "format": "Format de date",
           "language": "Langue",
           "recyclingParkZipCode": "Code Postal du Recyparc",
+          "collection_weeks": "Horizon (semaines)",
           "street": "Rue",
           "streetNumber": "Num\u00e9ro",
           "zipCode": "Code Postal"
         },
         "data_description": {
           "entity_id_prefix": "\u00c0 d\u00e9finir si vous souhaitez que les noms des entit\u00e9s aient un pr\u00e9fixe. Par exemple, sensor.recycleapp_pmd au lieu de sensor.pmd",
-          "recyclingParkZipCode": "Seulement si diff\u00e9rent de votre code postal"
+          "recyclingParkZipCode": "Seulement si diff\u00e9rent de votre code postal",
+          "collection_weeks": "Jusqu'o\u00f9 les dates de collecte sont r\u00e9cup\u00e9r\u00e9es (8 par d\u00e9faut). Augmentez-le si une fraction est collect\u00e9e moins souvent, pour que son capteur ait toujours une date."
         },
         "description": "Entrez votre adresse"
       },
@@ -80,11 +82,13 @@
           "entity_id_prefix": "Pr\u00e9fixe de l'ID de l'entit\u00e9 (par exemple, recycle_app ou recycle_app_maison)",
           "format": "Format de date",
           "language": "Langue",
-          "recyclingParkZipCode": "Code Postal du Recyparc"
+          "recyclingParkZipCode": "Code Postal du Recyparc",
+          "collection_weeks": "Horizon (semaines)"
         },
         "data_description": {
           "entity_id_prefix": "\u00c0 d\u00e9finir si vous souhaitez que les noms des entit\u00e9s aient un pr\u00e9fixe. Par exemple, sensor.recycleapp_pmd au lieu de sensor.pmd",
-          "recyclingParkZipCode": "Seulement si diff\u00e9rent de votre code postal"
+          "recyclingParkZipCode": "Seulement si diff\u00e9rent de votre code postal",
+          "collection_weeks": "Jusqu'o\u00f9 les dates de collecte sont r\u00e9cup\u00e9r\u00e9es (8 par d\u00e9faut). Augmentez-le si une fraction est collect\u00e9e moins souvent, pour que son capteur ait toujours une date."
         },
         "description": "L'int\u00e9gration mettra \u00e0 jour toutes les informations relatives aux collectes lors de la soumission."
       },
