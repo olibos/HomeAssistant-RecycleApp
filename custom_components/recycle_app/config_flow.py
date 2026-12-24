@@ -12,7 +12,13 @@ import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.selector import selector
 
 from .api import client as api, FostPlusApiException
-from .const import DEFAULT_DATE_FORMAT, DOMAIN
+from .const import (
+    CONF_COLLECTION_WEEKS,
+    DEFAULT_COLLECTION_WEEKS,
+    DEFAULT_DATE_FORMAT,
+    DOMAIN,
+    MAX_COLLECTION_WEEKS,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -145,6 +151,9 @@ class RecycleAppConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     "recyclingParkZipCode": zip_code_id,
                     "parks": [],
                     "entity_id_prefix": info.get("entity_id_prefix", ""),
+                    CONF_COLLECTION_WEEKS: info.get(
+                        CONF_COLLECTION_WEEKS, DEFAULT_COLLECTION_WEEKS
+                    ),
                 }
                 self._parks = await self.hass.async_add_executor_job(
                     api.get_recycling_parks, zip_code_id, language
@@ -189,6 +198,9 @@ class RecycleAppConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         "recyclingParkZipCode",
                     ): OptionalInt(),
                     vol.Optional("entity_id_prefix", default=""): str,
+                    vol.Optional(
+                        CONF_COLLECTION_WEEKS, default=DEFAULT_COLLECTION_WEEKS
+                    ): vol.All(int, vol.Range(min=1, max=MAX_COLLECTION_WEEKS)),
                 }
             ),
             errors=errors,
@@ -280,6 +292,9 @@ class RecycleAppOptionsFlowHandler(config_entries.OptionsFlow):
                 "recyclingParkZipCode": zip_code_id,
                 "parks": [],
                 "entity_id_prefix": entity_id_prefix,
+                CONF_COLLECTION_WEEKS: user_input.get(
+                    CONF_COLLECTION_WEEKS, DEFAULT_COLLECTION_WEEKS
+                ),
             }
 
             if len(self._parks) > 0:
@@ -295,6 +310,9 @@ class RecycleAppOptionsFlowHandler(config_entries.OptionsFlow):
             "format": self.config_entry.options.get("format", DEFAULT_DATE_FORMAT),
             "recyclingParkZipCode": str(self.config_entry.options.get("recyclingParkZipCode", "")).partition("-")[0],
             "entity_id_prefix": self.config_entry.options.get("entity_id_prefix", ""),
+            CONF_COLLECTION_WEEKS: self.config_entry.options.get(
+                CONF_COLLECTION_WEEKS, DEFAULT_COLLECTION_WEEKS
+            ),
         }
         
         return self.async_show_form(
@@ -313,6 +331,9 @@ class RecycleAppOptionsFlowHandler(config_entries.OptionsFlow):
                         vol.Required("format"): str,
                         vol.Optional("recyclingParkZipCode"): OptionalInt(),
                         vol.Optional("entity_id_prefix"): str,
+                        vol.Optional(
+                            CONF_COLLECTION_WEEKS, default=DEFAULT_COLLECTION_WEEKS
+                        ): vol.All(int, vol.Range(min=1, max=MAX_COLLECTION_WEEKS)),
                     }
                 ),
                 self.initial_data,

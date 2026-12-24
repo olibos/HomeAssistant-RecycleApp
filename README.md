@@ -27,6 +27,11 @@ The formatting is based on [Python date formatting](https://docs.python.org/3/li
 
 You can also set the `Date Format` as `TIMESTAMP` to display relative dates, such as "in 2 days" or "next week". This option uses Home Assistant's built-in timestamp formatting and localization features.
 
+## Look-ahead
+By default, collection dates are fetched 8 weeks ahead. A waste type collected less often (e.g. paper every 3 months) then has no date, and its sensor is unavailable, until its next collection is within those 8 weeks.
+
+You can raise the `Look-ahead (weeks)` (1 to 52) in the `configure` of the device. It is still one request per day; the calendar serves events within the look-ahead from that cached data.
+
 ## Usage Samples
 
 ### Dashboard with next pickups
