@@ -32,7 +32,7 @@ The API client (`FostPlusApi`) is implemented as a shared singleton across the e
 ### 2. Coordinator-Cached Calendar Events
 Calendar events within the collection horizon (the `Look-ahead (weeks)` option, 8 weeks by default) are served directly from the integration's in-memory `DataUpdateCoordinator` cache.
 - The ~15-minute polling loop from Home Assistant automation triggers no longer hits the upstream API.
-- Remote API calls are only made when queries fall outside the cached window. A longer look-ahead widens that window without adding requests: the daily refresh stays a single (paged) request.
+- Remote API calls are only made when queries fall outside the cached window. A longer look-ahead widens that window; the refresh stays once per day, with one request per page of 100 collections (8 weeks fit one page, a long look-ahead in a town with several collections a week can need a few).
 
 ### 3. Daily Midnight Refresh Cadence
 Data is scheduled to update once per day (at midnight) via Home Assistant's `DataUpdateCoordinator`.

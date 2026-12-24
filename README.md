@@ -30,7 +30,7 @@ You can also set the `Date Format` as `TIMESTAMP` to display relative dates, suc
 ## Look-ahead
 By default, collection dates are fetched 8 weeks ahead. A waste type collected less often (e.g. paper every 3 months) then has no date, and its sensor is unavailable, until its next collection is within those 8 weeks.
 
-You can raise the `Look-ahead (weeks)` (1 to 52) in the `configure` of the device. It is still one request per day; the calendar serves events within the look-ahead from that cached data.
+You can raise the `Look-ahead (weeks)` (1 to 52) in the `configure` of the device. It is still one refresh per day, with one request per page of 100 collections: 8 weeks fit one page, a long look-ahead in a town with several collections a week can need a few. The calendar serves events within the look-ahead from that cached data.
 
 ## Usage Samples
 
