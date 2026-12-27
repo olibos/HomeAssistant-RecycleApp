@@ -1,0 +1,44 @@
+name: Release asset
+
+# Builds recycle_app.zip with manifest.json's version set from the release tag
+# and attaches it to the release. HACS installs this zip (see zip_release in
+# hacs.json), so the version Home Assistant shows always matches the release.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to (re)build the zip for, e.g. v3.2.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Set manifest version from tag
+        run: |
+          version="${TAG#v}"
+          manifest=custom_components/recycle_app/manifest.json
+          jq --arg v "$version" '.version = $v' "$manifest" > manifest.tmp
+          mv manifest.tmp "$manifest"
+          cat "$manifest"
+
+      - name: Build zip
+        working-directory: custom_components/recycle_app
+        run: zip -r "$GITHUB_WORKSPACE/recycle_app.zip" . -x '__pycache__/*'
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" recycle_app.zip --clobber
